@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syeda Noor Ul Ain Bukhari | Full Stack AI Engineer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            --primary: #2d1b4e;
+            --accent: #c084a8;
+            --accent-light: #e8b4d0;
+            --accent-soft: #f5e6f0;
+            --rose: #d4a5a5;
+            --rose-light: #f0d5d5;
+            --lavender: #b8a9c9;
+            --lavender-light: #e8e0f0;
+            --text: #3d2b4f;
+            --text-light: #8b7a9e;
+            --white: #ffffff;
+            --cream: #faf5f7;
+            --card: #ffffff;
+            --shadow: 0 8px 32px rgba(192, 132, 168, 0.15);
+            --shadow-lg: 0 20px 60px rgba(192, 132, 168, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 245, 247, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(192, 132, 168, 0.15);
+            z-index: 1000;
+            padding: 0 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--accent), var(--rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--rose));
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-social {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .nav-social a {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--accent-soft);
+        }
+
+        .nav-social a:hover {
+            color: var(--white);
+            background: linear-gradient(135deg, var(--accent), var(--rose));
+            transform: translateY(-3px);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent), var(--rose), var(--lavender));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--text-light);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            max-width: 580px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1rem 2rem;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(192, 132, 168, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .stat:hover { transform: translateY(-5px); }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--rose));
+            color: var(--white);
+            box-shadow: 0 8px 25px rgba(192, 132, 168, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(192, 132, 168, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--text);
+            border: 2px solid rgba(192, 132, 168, 0.3);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        section {
+            padding: 6rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .section-line {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--rose), var(--lavender));
+            margin: 1rem auto 0;
+            border-radius: 3px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1.2rem;
+            line-height: 1.9;
+            font-size: 0.95rem;
+        }
+
+        .about-text strong { color: var(--accent); }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .highlight-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(192, 132, 168, 0.1);
+            transition: all 0.4s;
+            text-align: center;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(192, 132, 168, 0.3);
+        }
+
+        .highlight-card i {
+            font-size: 1.8rem;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, var(--accent), var(--rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .highlight-card h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .highlight-card p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            background: var(--white);
+            padding: 1.75rem;
+            border-radius: 20px;
+            border: 1px solid rgba(192, 132, 168, 0.1);
+            transition: all 0.4s;
+        }
+
+        .skill-category:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(192, 132, 168, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .skill-category h3 i {
+            background: linear-gradient(135deg, var(--accent), var(--rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.2rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, var(--accent-soft), var(--lavender-light));
+            color: var(--accent);
+            padding: 0.4rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(192, 132, 168, 0.2);
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: linear-gradient(135deg, var(--accent), var(--rose));
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 24px;
+            border: 1px solid rgba(192, 132, 168, 0.1);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(192, 132, 168, 0.3);
+        }
+
+        .project-header {
+            padding: 1.75rem 1.75rem 1rem;
+            background: linear-gradient(135deg, var(--accent-soft), var(--lavender-light));
+        }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .project-links a {
+            color: var(--accent);
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--white);
+            text-decoration: none;
+        }
+
+        .project-links a:hover {
+            background: linear-gradient(135deg, var(--accent), var(--rose));
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .project-tech span {
+            background: var(--white);
+            color: var(--accent);
+            padding: 0.25rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .project-desc {
+            padding: 1.25rem 1.75rem 1.75rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        .pub-card {
+            background: linear-gradient(135deg, var(--accent-soft), var(--lavender-light));
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 2px solid rgba(192, 132, 168, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pub-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(192, 132, 168, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .pub-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--white);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(192, 132, 168, 0.15);
+        }
+
+        .pub-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .pub-authors {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .pub-journal {
+            display: inline-block;
+            background: var(--white);
+            color: var(--accent);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .pub-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .pub-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--accent), var(--rose));
+            color: var(--white);
+            padding: 0.875rem 1.75rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(192, 132, 168, 0.3);
+        }
+
+        .pub-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(192, 132, 168, 0.4);
+        }
+
+        .awards-timeline {
+            position: relative;
+        }
+
+        .awards-timeline::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--accent), var(--rose), var(--lavender));
+            border-radius: 3px;
+        }
+
+        .award-item {
+            position: relative;
+            padding-left: 4rem;
+            padding-bottom: 2.5rem;
+        }
+
+        .award-item:last-child { padding-bottom: 0; }
+
+        .award-dot {
+            position: absolute;
+            left: 14px;
+            top: 4px;
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, var(--accent), var(--rose));
+            border-radius: 50%;
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 4px rgba(192, 132, 168, 0.2);
+        }
+
+        .award-content {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(192, 132, 168, 0.1);
+            transition: all 0.4s;
+        }
+
+        .award-content:hover {
+            box-shadow: var(--shadow);
+            border-color: rgba(192, 132, 168, 0.3);
+            transform: translateX(5px);
+        }
+
+        .award-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+            gap: 1rem;
+        }
+
+        .award-title {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .award-date {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            white-space: nowrap;
+            background: var(--accent-soft);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        .award-desc {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            line-height: 1.7;
+        }
+
+        .award-desc ul {
+            margin: 0.5rem 0 0 1.2rem;
+            padding: 0;
+        }
+
+        .award-desc li { margin-bottom: 0.3rem; }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .cert-item {
+            background: var(--white);
+            padding: 1.25rem 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(192, 132, 168, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s;
+        }
+
+        .cert-item:hover {
+            border-color: rgba(192, 132, 168, 0.3);
+            transform: translateX(8px);
+            box-shadow: var(--shadow);
+        }
+
+        .cert-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cert-info i {
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, var(--accent), var(--rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cert-name {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .cert-issuer {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .cert-year {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 700;
+            background: var(--accent-soft);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #3d2b4f 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 2rem;
+            margin: 0;
+            max-width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(192, 132, 168, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .contact-section .section-header h2 {
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .contact-section .section-header p {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .contact-section .section-line {
+            background: linear-gradient(90deg, var(--accent), var(--rose));
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.4s;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.08);
+            border: 1.5px solid rgba(255,255,255,0.1);
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+            color: var(--white);
+            border-color: var(--accent);
+            box-shadow: 0 8px 25px rgba(192, 132, 168, 0.3);
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+            color: var(--accent-light);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            background: var(--white);
+            border-top: 1px solid rgba(192, 132, 168, 0.1);
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-highlights { grid-template-columns: 1fr; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .contact-grid { flex-direction: column; align-items: center; }
+            .award-header { flex-direction: column; }
+            .award-date { align-self: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">SNB.</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#hackathons">Hackathons</a></li>
+                <li><a href="#publication">Publication</a></li>
+                <li><a href="#awards">Awards</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-social">
+                <a href="https://github.com/SyedaNoorBukhari" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/bukhari-noorulain" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Syeda Noor Ul Ain <span>Bukhari</span></h1>
+            <p class="hero-subtitle">Full Stack AI Engineer</p>
+            <p class="hero-desc">
+                Building intelligent applications across the full stack. From AI agents and RAG systems 
+                to cross-platform mobile apps and REST APIs. Passionate about LLMs, LangChain, and 
+                production-ready AI solutions.
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Projects</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Certifications</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">3.80</div>
+                    <div class="stat-label">CGPA</div>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <a href="https://github.com/SyedaNoorBukhari" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-github"></i> View GitHub
+                </a>
+                <a href="mailto:noorulain.bukhari@email.com" class="btn btn-secondary">
+                    <i class="fas fa-envelope"></i> Get in Touch
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-header">
+            <h2>About Me</h2>
+            <p>Passionate about AI, innovation, and building impactful solutions</p>
+            <div class="section-line"></div>
+        </div>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>
+                    I am a Computer Science student (Expected 2027, CGPA 3.80/4.00) with a deep passion for 
+                    artificial intelligence and full-stack development. My journey spans from building intelligent 
+                    AI agents and RAG systems to creating production-ready mobile applications and REST APIs.
+                </p>
+                <p>
+                    Beyond coding, I have been recognized for leadership and innovation through the 
+                    <strong>OMLAS Fellowship</strong> and <strong>Aspire Leaders Program</strong>, and have 
+                    presented my work at international forums including the <strong>KOICA-UN Women Digital 
+                    EmpowerHer Forum</strong> and <strong>ACID Conference</strong>.
+                </p>
+                <p>
+                    I am actively seeking internship opportunities where I can contribute my technical skills 
+                    while growing as an AI engineer in a collaborative, innovative environment.
+                </p>
+            </div>
+            <div class="about-highlights">
+                <div class="highlight-card">
+                    <i class="fas fa-brain"></i>
+                    <h4>AI & ML</h4>
+                    <p>LangChain, Transformers, PyTorch, RAG, LLMs</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-code"></i>
+                    <h4>Full Stack</h4>
+                    <p>React Native, TypeScript, Python, Node.js</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-trophy"></i>
+                    <h4>Leadership</h4>
+                    <p>OMLAS Fellow, Aspire Leader, CALICO Competitor</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-globe"></i>
+                    <h4>Community</h4>
+                    <p>UN Women Forum, ACID Conference Presenter</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="section-header">
+            <h2>Technical Skills</h2>
+            <p>Technologies and tools I work with daily</p>
+            <div class="section-line"></div>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3><i class="fas fa-brain"></i> AI / ML</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">LangChain</span>
+                    <span class="skill-tag">Hugging Face</span>
+                    <span class="skill-tag">OpenAI API</span>
+                    <span class="skill-tag">PyTorch</span>
+                    <span class="skill-tag">Scikit-learn</span>
+                    <span class="skill-tag">RAG</span>
+                    <span class="skill-tag">LLM Integration</span>
+                    <span class="skill-tag">Computer Vision</span>
+                    <span class="skill-tag">Jupyter</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><i class="fas fa-laptop-code"></i> Frontend</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">React Native</span>
+                    <span class="skill-tag">Expo</span>
+                    <span class="skill-tag">TypeScript</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">HTML/CSS</span>
+                    <span class="skill-tag">Gradio</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><i class="fas fa-server"></i> Backend</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">FastAPI</span>
+                    <span class="skill-tag">Flask</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">REST API</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><i class="fas fa-database"></i> Data & Viz</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Matplotlib</span>
+                    <span class="skill-tag">Pandas</span>
+                    <span class="skill-tag">NumPy</span>
+                    <span class="skill-tag">Data Preprocessing</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3><i class="fas fa-tools"></i> Tools</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Git</span>
+                    <span class="skill-tag">GitHub</span>
+                    <span class="skill-tag">VS Code</span>
+                    <span class="skill-tag">Expo CLI</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header">
+            <h2>Featured Projects</h2>
+            <p>Real-world applications built with modern technologies</p>
+            <div class="section-line"></div>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-top">
+                        <h3 class="project-title">RAG-Heart</h3>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedaNoorBukhari/rag-heart" target="_blank"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span>Python</span><span>LangChain</span><span>Vector DB</span>
+                    </div>
+                </div>
+                <p class="project-desc">Retrieval-Augmented Generation system for intelligent document querying with semantic search and context-aware LLM responses.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-top">
+                        <h3 class="project-title">AI Agent for Research</h3>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedaNoorBukhari/ai-agent-for-research-" target="_blank"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span>Python</span><span>LangChain</span><span>LLMs</span>
+                    </div>
+                </div>
+                <p class="project-desc">Autonomous research assistant with agentic workflows and tool-use capabilities for web search and content synthesis.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-top">
+                        <h3 class="project-title">CodeSense -- AI Code Analyzer</h3>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedaNoorBukhari/Codesense---AI-" target="_blank"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span>Python</span><span>Gradio</span><span>Matplotlib</span><span>Hugging Face</span>
+                    </div>
+                </div>
+                <p class="project-desc">Real-time intelligent code review dashboard with rule-based + transformer-based analysis. Supports GPT-4, Llama2, Claude with interactive visualizations.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-top">
+                        <h3 class="project-title">Autoimmune Disease Prediction</h3>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedaNoorBukhari/Autoimmune-diseases-prediction-through-Machine-Learning-" target="_blank"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span>Python</span><span>Scikit-learn</span><span>Jupyter</span>
+                    </div>
+                </div>
+                <p class="project-desc">End-to-end ML pipeline for clinical prediction: data preprocessing, feature engineering, and classification models.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-top">
+                        <h3 class="project-title">FitTrack -- Calorie Fitness App</h3>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedaNoorBukhari/MyCalorieFitnessApp2626" target="_blank"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span>React Native</span><span>Expo</span><span>TypeScript</span>
+                    </div>
+                </div>
+                <p class="project-desc">Cross-platform mobile fitness app with multi-screen UI, auth flow, food catalog, nutritional detail cards, and health tips summary.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-top">
+                        <h3 class="project-title">Student Management API</h3>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedaNoorBukhari/STUDENT-MANAGEMENT-API" target="_blank"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span>Python</span><span>REST API</span>
+                    </div>
+                </div>
+                <p class="project-desc">Backend API for student record management with full CRUD operations and robust data handling.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-top">
+                        <h3 class="project-title">Log Analyzer</h3>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedaNoorBukhari/log-analyzer" target="_blank"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span>Python</span>
+                    </div>
+                </div>
+                <p class="project-desc">Automated log parsing and anomaly detection system for real-time system monitoring and alerting.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-top">
+                        <h3 class="project-title">Book Inventory AI Agent</h3>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedaNoorBukhari/book-inventory-ai-agent" target="_blank"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span>Python</span><span>AI Agent</span>
+                    </div>
+                </div>
+                <p class="project-desc">Intelligent agent for managing and querying book inventory databases with natural language capabilities.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-top">
+                        <h3 class="project-title">Portfolio Website</h3>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedaNoorBukhari/portfolio" target="_blank"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span>CSS</span><span>HTML</span>
+                    </div>
+                </div>
+                <p class="project-desc">Personal developer portfolio showcasing projects and technical skills with responsive design.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-top">
+                        <h3 class="project-title">Backend API</h3>
+                        <div class="project-links">
+                            <a href="https://github.com/SyedaNoorBukhari/BACKENED-API" target="_blank"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span>JavaScript</span><span>Node.js</span>
+                    </div>
+                </div>
+                <p class="project-desc">RESTful API service with authentication, database integration, and secure endpoint management.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="hackathons">
+        <div class="section-header">
+            <h2>Hackathons</h2>
+            <p>Competitive coding and innovation challenges</p>
+            <div class="section-line"></div>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-top">
+                        <h3 class="project-title">AI Agent Olympics Hackathon</h3>
+                        <div class="project-links">
+                            <a href="#" target="_blank"><i class="fas fa-trophy"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span>AI Agents</span><span>LLMs</span><span>LangChain</span>
+                    </div>
+                </div>
+                <p class="project-desc">Participated in the AI Agent Olympics Hackathon, building intelligent autonomous agents leveraging large language models and agentic workflows to solve complex real-world problems.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-top">
+                        <h3 class="project-title">iGEM Startup BioHackathon</h3>
+                        <div class="project-links">
+                            <a href="#" target="_blank"><i class="fas fa-trophy"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-tech">
+                        <span>Bioinformatics</span><span>AI</span><span>Startup</span>
+                    </div>
+                </div>
+                <p class="project-desc">Competed in the iGEM Startup BioHackathon, developing innovative biotech solutions using AI and computational biology approaches to address healthcare and sustainability challenges.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="publication">
+        <div class="section-header">
+            <h2>Publication</h2>
+            <p>Research contribution to peer-reviewed journal</p>
+            <div class="section-line"></div>
+        </div>
+        <div class="pub-card">
+            <div class="pub-badge">
+                <i class="fas fa-book-open"></i>
+                Peer-Reviewed Publication
+            </div>
+            <h3 class="pub-title">An ANOVA-SMOTE-Based Framework for Multi-Class Autoimmune Disease Classification</h3>
+            <p class="pub-authors">Kanwal, K., Fatima, M., Raza, S., Tehreem, A., <strong>Bukhari, S. N. U. A.</strong>, & Suleman, S.</p>
+            <span class="pub-journal">Journal of Computing and Biomedical Informatics (JCBI), 2026</span>
+            <p class="pub-desc">
+                Developed a novel framework combining ANOVA feature selection with SMOTE oversampling to address 
+                class imbalance in autoimmune disease datasets. The proposed approach significantly improved 
+                multi-class classification accuracy, demonstrating the potential of AI-driven diagnostic tools 
+                in healthcare and computational medicine.
+            </p>
+            <a href="https://jcbi.org/index.php/Main/article/view/1257" target="_blank" class="pub-link">
+                <i class="fas fa-external-link-alt"></i> Read Publication
+            </a>
+        </div>
+    </section>
+
+    <section id="awards">
+        <div class="section-header">
+            <h2>Awards & Honors</h2>
+            <p>Recognition for leadership, innovation, and academic excellence</p>
+            <div class="section-line"></div>
+        </div>
+        <div class="awards-timeline">
+            <div class="award-item">
+                <div class="award-dot"></div>
+                <div class="award-content">
+                    <div class="award-header">
+                        <span class="award-title">CALICO Fall '25 Competition -- Team XYZLearners</span>
+                        <span class="award-date">2025--Present</span>
+                    </div>
+                    <div class="award-desc">
+                        <ul>
+                            <li>Global Ranking: #309 of 422 (Top 73.2%) -- Participation Award</li>
+                            <li>Pakistan Ranking: #37 of 85 (Top 43.5%) -- Bronze Brick Award</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <div class="award-dot"></div>
+                <div class="award-content">
+                    <div class="award-header">
+                        <span class="award-title">OMLAS Fellowship</span>
+                        <span class="award-date">2025--Present</span>
+                    </div>
+                    <div class="award-desc">
+                        <ul>
+                            <li>Selected for the prestigious fellowship recognizing leadership, innovation, and academic excellence</li>
+                            <li>Developed skills in teamwork, mentorship, and project management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <div class="award-dot"></div>
+                <div class="award-content">
+                    <div class="award-header">
+                        <span class="award-title">Aspire Leaders Program</span>
+                        <span class="award-date">2025--Present</span>
+                    </div>
+                    <div class="award-desc">
+                        <ul>
+                            <li>Selected for the competitive program recognizing leadership potential, innovation, and community impact</li>
+                            <li>Developed skills in teamwork, strategic thinking, and professional growth</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <div class="award-dot"></div>
+                <div class="award-content">
+                    <div class="award-header">
+                        <span class="award-title">KOICA-UN Women Digital EmpowerHer Forum -- Participant & Presenter</span>
+                        <span class="award-date">Nov 2025</span>
+                    </div>
+                    <div class="award-desc">
+                        <ul>
+                            <li>Attended forum on women leading innovation and gender-responsive AI</li>
+                            <li>Presented AGRIGROW app for soil monitoring using sensors for sustainable agriculture</li>
+                            <li>Networked with entrepreneurs, academia, and private sector leaders</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <div class="award-dot"></div>
+                <div class="award-content">
+                    <div class="award-header">
+                        <span class="award-title">ACID Conference, Women University Multan</span>
+                        <span class="award-date">2024--Present</span>
+                    </div>
+                    <div class="award-desc">
+                        <ul>
+                            <li>Presented research on multimodal neural networks for early detection of neurological disorders</li>
+                            <li>Explored emerging trends in AI, data science, and computational neuroscience</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <div class="award-dot"></div>
+                <div class="award-content">
+                    <div class="award-header">
+                        <span class="award-title">AFS Venture Spark 2024, MNS University of Agriculture</span>
+                        <span class="award-date">2024</span>
+                    </div>
+                    <div class="award-desc">
+                        <ul>
+                            <li>Presented SHARE (Sustainable Hunger Alleviation Resource Exchange) -- reducing food waste by connecting surplus food with those in need</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="award-item">
+                <div class="award-dot"></div>
+                <div class="award-content">
+                    <div class="award-header">
+                        <span class="award-title">1st International Conference on AI & ML, Women University Multan</span>
+                        <span class="award-date">2023</span>
+                    </div>
+                    <div class="award-desc">
+                        <ul>
+                            <li>Attended sessions on emerging trends in AI and Machine Learning</li>
+                            <li>Gained insights into applications of AI/ML in research and technology innovation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certs">
+        <div class="section-header">
+            <h2>Certifications</h2>
+            <p>Professional development from industry-leading organizations</p>
+            <div class="section-line"></div>
+        </div>
+        <div class="certs-grid">
+            <div class="cert-item">
+                <div class="cert-info">
+                    <i class="fab fa-google"></i>
+                    <div>
+                        <div class="cert-name">Foundations of Data Science</div>
+                        <div class="cert-issuer">Google, Coursera</div>
+                    </div>
+                </div>
+                <span class="cert-year">2025</span>
+            </div>
+            <div class="cert-item">
+                <div class="cert-info">
+                    <i class="fab fa-google"></i>
+                    <div>
+                        <div class="cert-name">Foundations of Cybersecurity</div>
+                        <div class="cert-issuer">Google, Coursera</div>
+                    </div>
+                </div>
+                <span class="cert-year">2025</span>
+            </div>
+            <div class="cert-item">
+                <div class="cert-info">
+                    <i class="fas fa-university"></i>
+                    <div>
+                        <div class="cert-name">HTML, CSS, and JavaScript for Web Developers</div>
+                        <div class="cert-issuer">Johns Hopkins University, Coursera</div>
+                    </div>
+                </div>
+                <span class="cert-year">2025</span>
+            </div>
+            <div class="cert-item">
+                <div class="cert-info">
+                    <i class="fab fa-google"></i>
+                    <div>
+                        <div class="cert-name">Go Beyond the Numbers: Translate Data into Insights</div>
+                        <div class="cert-issuer">Google, Coursera</div>
+                    </div>
+                </div>
+                <span class="cert-year">2025</span>
+            </div>
+            <div class="cert-item">
+                <div class="cert-info">
+                    <i class="fas fa-microchip"></i>
+                    <div>
+                        <div class="cert-name">Computer Vision with Embedded Machine Learning</div>
+                        <div class="cert-issuer">Edge Impulse, Coursera</div>
+                    </div>
+                </div>
+                <span class="cert-year">2025</span>
+            </div>
+            <div class="cert-item">
+                <div class="cert-info">
+                    <i class="fab fa-python"></i>
+                    <div>
+                        <div class="cert-name">Get Started with Python</div>
+                        <div class="cert-issuer">Google, Coursera</div>
+                    </div>
+                </div>
+                <span class="cert-year">2025</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="section-header">
+            <h2>Let's Connect</h2>
+            <p>Open to internship opportunities and collaborations</p>
+            <div class="section-line"></div>
+        </div>
+        <div class="contact-grid">
+            <a href="mailto:noorulain.bukhari@email.com" class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>noorulain.bukhari@email.com</span>
+            </a>
+            <a href="https://github.com/SyedaNoorBukhari" target="_blank" class="contact-item">
+                <i class="fab fa-github"></i>
+                <span>github.com/SyedaNoorBukhari</span>
+            </a>
+            <a href="https://www.linkedin.com/in/bukhari-noorulain" target="_blank" class="contact-item">
+                <i class="fab fa-linkedin-in"></i>
+                <span>linkedin.com/in/bukhari-noorulain</span>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed with <i class="fas fa-heart" style="color: var(--accent);"></i> by Syeda Noor Ul Ain Bukhari &bull; 2025</p>
+    </footer>
+
+    <script>
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 150;
+        const posArray = new Float32Array(particlesCount * 3);
+        const colorsArray = new Float32Array(particlesCount * 3);
+
+        const colorPalette = [
+            { r: 0.75, g: 0.52, b: 0.66 },
+            { r: 0.83, g: 0.65, b: 0.65 },
+            { r: 0.72, g: 0.66, b: 0.79 },
+            { r: 0.95, g: 0.90, b: 0.94 },
+        ];
+
+        for (let i = 0; i < particlesCount * 3; i += 3) {
+            posArray[i] = (Math.random() - 0.5) * 20;
+            posArray[i + 1] = (Math.random() - 0.5) * 20;
+            posArray[i + 2] = (Math.random() - 0.5) * 20;
+            const color = colorPalette[Math.floor(Math.random() * colorPalette.length)];
+            colorsArray[i] = color.r;
+            colorsArray[i + 1] = color.g;
+            colorsArray[i + 2] = color.b;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
+
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.08,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.6,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+        camera.position.z = 5;
+
+        let mouseX = 0;
+        let mouseY = 0;
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particlesMesh.rotation.x += 0.0003;
+            particlesMesh.rotation.y += 0.0005;
+            particlesMesh.rotation.x += mouseY * 0.0005;
+            particlesMesh.rotation.y += mouseX * 0.0005;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 20px rgba(192, 132, 168, 0.15)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>
